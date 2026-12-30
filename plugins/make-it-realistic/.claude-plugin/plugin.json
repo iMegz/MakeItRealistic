@@ -1,0 +1,7 @@
+{
+  "name": "make-it-realistic",
+  "description": "Turns toy-looking 3D into realistic 3D by picking the right techniques for the scene",
+  "author": { "name": "iMegz" },
+  "repository": "https://github.com/iMegz/MakeItRealistic",
+  "keywords": ["3d", "threejs", "blender", "pbr", "rendering", "animation"]
+}

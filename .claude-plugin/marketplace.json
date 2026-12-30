@@ -1,0 +1,12 @@
+{
+  "name": "imegz",
+  "description": "Claude Code plugins by iMegz",
+  "owner": { "name": "iMegz" },
+  "plugins": [
+    {
+      "name": "make-it-realistic",
+      "source": "./plugins/make-it-realistic",
+      "description": "Turns toy-looking 3D into realistic 3D by picking the right techniques for the scene"
+    }
+  ]
+}

@@ -16,9 +16,20 @@ A typical scene uses 6 to 15 techniques, not the whole catalog.
 
 ## Install
 
-**Claude app:** turn on code execution, then go to Customize > Skills, click "+", then "Create skill", then "Upload a skill", and choose `dist/make-it-realistic.zip`.
+**Claude Code (recommended).** Run these inside Claude Code:
 
-**Claude Code:** copy the `make-it-realistic` folder into `~/.claude/skills/` (on Windows, `%USERPROFILE%\.claude\skills\`).
+```
+/plugin marketplace add iMegz/MakeItRealistic
+/plugin install make-it-realistic@imegz
+```
+
+To get later updates:
+
+```
+/plugin marketplace update imegz
+```
+
+**Claude app:** turn on code execution, then go to Customize > Skills, click "+", then "Create skill", then "Upload a skill", and choose `dist/make-it-realistic.zip`.
 
 ## Use
 
@@ -33,17 +44,18 @@ Ask in plain words. You do not need to know any technique names.
 
 | Path | Purpose |
 |---|---|
-| `make-it-realistic/SKILL.md` | Workflow and symptom to technique picker |
-| `make-it-realistic/references/` | Technique catalogs, scene recipes, engine notes, video sources |
-| `make-it-realistic/scripts/audit_scene.py` | Reports common realism faults in a Blender scene |
-| `make-it-realistic/scripts/realism_kit.py` | Blender helpers: bevel, surfaces, sun, camera, cloth |
-| `make-it-realistic/assets/three-realism-starter.js` | Three.js starting scene with good lighting |
+| `plugins/make-it-realistic/skills/make-it-realistic/SKILL.md` | Workflow and symptom to technique picker |
+| `plugins/make-it-realistic/skills/make-it-realistic/references/` | Technique catalogs, scene recipes, engine notes, video sources |
+| `plugins/make-it-realistic/skills/make-it-realistic/scripts/audit_scene.py` | Reports common realism faults in a Blender scene |
+| `plugins/make-it-realistic/skills/make-it-realistic/scripts/realism_kit.py` | Blender helpers: bevel, surfaces, sun, camera, cloth |
+| `plugins/make-it-realistic/skills/make-it-realistic/assets/three-realism-starter.js` | Three.js starting scene with good lighting |
 | `dist/make-it-realistic.zip` | Ready to upload |
+| `.claude-plugin/marketplace.json` | Lets Claude Code install from this repo |
 
 Run the Blender audit on any file:
 
 ```
-blender -b scene.blend --python make-it-realistic/scripts/audit_scene.py
+blender -b scene.blend --python plugins/make-it-realistic/skills/make-it-realistic/scripts/audit_scene.py
 ```
 
 ## Checks so far
