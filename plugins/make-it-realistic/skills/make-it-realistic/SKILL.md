@@ -5,7 +5,7 @@ description: Turn toy-looking 3D into believable, cinematic 3D by choosing the r
 
 # Make it realistic
 
-"Make it realistic" gives no direction. Realism comes from naming the specific thing that is wrong and applying the technique that fixes it. This skill does that translation. It is a menu, not a checklist: a good scene uses the 6 to 15 items that matter for it, and nothing else.
+"Make it realistic" gives no direction. Realism comes from naming the specific thing that is wrong and applying the technique that fixes it. This skill does that translation. It is a menu, not a checklist: pick the items the scene needs. A small object may need six; a whole neighbourhood needs far more.
 
 ## Workflow
 
@@ -45,6 +45,7 @@ References live in `references/`. Read only the ones the symptoms point to:
 - `modeling-materials.md`: shape, surface, scattering of props and worlds.
 - `light-camera.md`: lighting, atmosphere, lens, post-processing.
 - `motion-rigging-sim.md`: animation, rigging, characters, cloth, hair, physics, fluids, vehicles.
+- `walkthroughs.md`: read for any large scene seen from the air and on foot (estates, campuses, city blocks).
 - `recipes.md`: ready starting stacks for common scene types. Good first stop for a new scene.
 - `threejs.md` or `blender.md`: engine specifics and current API changes. Read the one in use before writing code.
 - `video-sources.md`: the original videos and their words, if the user asks where something came from.
@@ -74,6 +75,9 @@ Never report an improvement you have not looked at. Check a wide shot, a close s
 - Do moving things have weight, and do wheels and feet match ground speed?
 - In a browser: is the frame rate still acceptable? Measure it.
 
+### The difference must be obvious
+Capture the same cameras before and after and view each pair side by side at small size. If someone would have to hunt for the change, the work is not finished: go back to the largest fake-looking area on screen, which is usually geometry or a big empty surface, not colour or light. Repeat for every viewpoint. Do not report success while a pair looks the same. If the ceiling is the assets (only primitives, no textures), tell the person and propose what to add.
+
 ### 6. Report in a few lines
 Say what was added, why each one, what was left out on purpose, and what it costs.
 
@@ -82,7 +86,7 @@ Say what was added, why each one, what was left out on purpose, and what it cost
 - **Fix the biggest problem first.** Bad lighting beats every other fault. Post-processing added on top of a weak scene only makes a blurry weak scene.
 - **Match the budget.** In real time, path tracing, strand hair, volumetrics and live cloth are expensive. Use the cheaper stand-in listed beside each in the references.
 - **Match the context.** A desert needs dust, ridged dunes and hard sun, not wet reflections. A product shot needs studio light and perfect contact shadows, not motion blur. An interior needs bounce light and AO, not atmospheric scattering.
-- **Subtlety reads as real.** If an effect is obvious (bloom halos, heavy grain, strong vignette, chromatic fringes), halve it.
+- **Subtle effects, bold fixes.** Shapes, surfaces and missing detail should change plainly. For screen effects only: if one is obvious (bloom halos, heavy grain, strong vignette, chromatic fringes), halve it.
 - **Some popular words are not realism.** Game HUD, scroll animation and gameplay features are product features. Add them only when the user wants them.
 - **Imperfection beats resolution.** Small variation in angle, colour, roughness and timing does more than 8K textures.
 
