@@ -97,3 +97,9 @@ The starting word lists came from these short videos by their creators. The cata
 | [Facebook reel](https://www.facebook.com/reel/1182623860800884) | Jet over a river valley |
 
 This project is not affiliated with those creators or with any vehicle brand.
+
+## Blender test
+
+The same scene, built the quick way and built with the skill's Blender kit. Both were written by the same author, so treat it as a demonstration and not a blind test. Scripts are in `tests/blender-bench`.
+
+![Without and with the skill](docs/blender-demo.png)

@@ -20,6 +20,8 @@ Work these out from the request and the project. Ask only if a wrong guess would
 - **Style**: photoreal or stylized. Stylized work still benefits from good light and weight, but not from skin pores and dirt.
 
 ### 2. Look before you choose
+Get references first. For a real object or place, gather photos (working artists collect 15 to 30, some showing it in its normal surroundings) or ask the person for them. If you have none, write down the real dimensions, materials and signs of use before modelling. Put the render beside the reference and compare.
+
 Render or screenshot the current state and look at it. For Blender, also run `scripts/audit_scene.py`. Write down what reads as fake, in plain words ("edges are razor sharp", "car floats", "everything is equally shiny").
 
 ### 3. Pick techniques from the symptoms
@@ -53,7 +55,15 @@ References live in `references/`. Read only the ones the symptoms point to:
 ### Primitives in a Three.js scene: use the kit, do not improvise
 If rocks, grass, trees, water, ground or box buildings are bare primitives in flat colour, copy `assets/three-realism-kit.js` into the project and use it. It is tested code: `rockGeometry` + `rockMaterial`, `grassField`, `reedClump`, `tree`, `worldMaterial` (grass, soil, sand, rock, plaster, asphalt, paving), `facadeMaterial` + `facadeBox`, `skyEnvironment`, `waterMaterial`, `composerWithAO`. Replace the old meshes rather than adding on top. Call `skyEnvironment` before judging glass and water. Colours are defaults, so match them to the scene. It targets `WebGLRenderer`.
 
-When the person wants it to look photographed, go on to real assets with `scripts/fetch_assets.py` (CC0 textures, models and HDRIs from Poly Haven). Show the list and size, and download after they agree. Real scanned assets beat generated ones.
+In Blender the matching kit is below. When the person wants it to look photographed, go on to real assets with `scripts/fetch_assets.py` (CC0 textures, models and HDRIs from Poly Haven). Show the list and size, and download after they agree. Real scanned assets beat generated ones.
+
+### Primitives in a Blender scene: use the kit
+For cubes and spheres with flat colours, import `scripts/blender_kit.py` (Cycles, Blender 5.x). It has procedural materials (`wood`, `iron`, `terracotta`, `stone`, `soil`, `plaster`, `leafmat`), modelled pieces (`plank`, `lathe`, `tube`, `screw`, `leaf_set`, `plant`, `pot_with_soil`, `paving`, `pebbles`, `wall`) and light (`sky_light`, `dapple`, `camera`, `render`). The header shows the usage. For a subject the kit does not cover, use it as the pattern:
+
+1. Build the object the way it is made: separate boards, screws, a frame, a rim with thickness. Not one box.
+2. Break every perfect line: eased edges, slight sag, uneven face, small random turns, a different leaf or slab each time.
+3. Layer each material: base colour variation, roughness variation, two sizes of bump, then wear on corners, dirt in creases and at contacts, and water or sun marks by height and direction.
+4. Put it somewhere: a floor with joints, grit and fallen leaves where walls meet floors, something that casts shadow from out of frame.
 
 ### 4. Apply in this order
 Later layers cannot rescue earlier ones, and tuning materials under bad light has to be redone.
