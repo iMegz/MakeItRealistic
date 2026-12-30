@@ -50,6 +50,11 @@ References live in `references/`. Read only the ones the symptoms point to:
 - `threejs.md` or `blender.md`: engine specifics and current API changes. Read the one in use before writing code.
 - `video-sources.md`: the original videos and their words, if the user asks where something came from.
 
+### Primitives in a Three.js scene: use the kit, do not improvise
+If rocks, grass, trees, water, ground or box buildings are bare primitives in flat colour, copy `assets/three-realism-kit.js` into the project and use it. It is tested code: `rockGeometry` + `rockMaterial`, `grassField`, `reedClump`, `tree`, `worldMaterial` (grass, soil, sand, rock, plaster, asphalt, paving), `facadeMaterial` + `facadeBox`, `skyEnvironment`, `waterMaterial`, `composerWithAO`. Replace the old meshes rather than adding on top. Call `skyEnvironment` before judging glass and water. Colours are defaults, so match them to the scene. It targets `WebGLRenderer`.
+
+When the person wants it to look photographed, go on to real assets with `scripts/fetch_assets.py` (CC0 textures, models and HDRIs from Poly Haven). Show the list and size, and download after they agree. Real scanned assets beat generated ones.
+
 ### 4. Apply in this order
 Later layers cannot rescue earlier ones, and tuning materials under bad light has to be redone.
 
