@@ -439,6 +439,7 @@ export function waterMaterial({ color = 0x0f2a26, span = 6, metres = 2 } = {}) {
 
 // ---------- Contact shading ----------
 // WebGLRenderer. Needs: npm i n8ao postprocessing (r188 has no built-in GTAOPass).
+// On r188 npm needs --legacy-peer-deps, as postprocessing does not list it yet.
 //   import { N8AOPass } from 'n8ao';
 //   const composer = composerWithAO(renderer, scene, camera, N8AOPass);
 // Then call composer.render() instead of renderer.render().
